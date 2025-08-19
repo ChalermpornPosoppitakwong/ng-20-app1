@@ -1,330 +1,429 @@
 <!-- Top Navigation Bar -->
-<nav class="bg-sky-500 text-white">
-  <div class="flex items-center justify-between px-6 py-3">
-    <!-- Left: Logo and Title -->
-    <div class="flex items-center gap-3">
-      <div class="w-8 h-8 bg-white rounded-full flex items-center justify-center">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" class="text-sky-500">
-          <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8z"/>
+<div class="navbar bg-primary text-primary-content sticky top-0 z-50 shadow-lg">
+  <div class="navbar-start">
+    <!-- Mobile menu -->
+    <div class="dropdown lg:hidden">
+      <div tabindex="0" role="button" class="btn btn-ghost">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h8m-8 6h16"></path>
         </svg>
       </div>
-      <span class="text-lg font-medium">Krungthai</span>
-      <span class="text-lg font-semibold ml-6">Budget Prep. Tool</span>
+      <ul tabindex="0" class="menu menu-sm dropdown-content bg-base-100 rounded-box z-[1] mt-3 w-52 p-2 shadow text-base-content">
+        <li><a>รายการทำงาน</a></li>
+        <li><a>บันทึกรายงาน/โอนงบประมาณ</a></li>
+        <li><a>การจัดการด้อยอนุมัติงบ</a></li>
+        <li><a>การรับรองข้อมูล</a></li>
+        <li><a>ข้อมูลปรากฏบนเว็บไซต์</a></li>
+        <li><a>รายงาน</a></li>
+      </ul>
     </div>
     
-    <!-- Right: User Info and Controls -->
-    <div class="flex items-center gap-4">
-      <div class="flex items-center gap-2">
-        <button class="text-white hover:text-gray-200">
-          <svg width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
-            <path d="M8 1a2.5 2.5 0 0 1 2.5 2.5v1.07a.5.5 0 0 1 0 .06v.01c0 .92-.72 1.66-1.61 1.66h-.78c-.89 0-1.61-.74-1.61-1.66v-.01a.5.5 0 0 1 0-.06V3.5A2.5 2.5 0 0 1 8 1z"/>
-            <path d="m5.6 6.4-.8 3.2h6.4l-.8-3.2z"/>
-          </svg>
-        </button>
-        <span class="text-sm">กก</span>
-        <button class="text-white hover:text-gray-200">+</button>
+    <!-- Logo and Title -->
+    <div class="flex items-center gap-3">
+      <div class="avatar placeholder">
+        <div class="bg-neutral text-neutral-content w-8 rounded-full">
+          <span class="text-xs">KT</span>
+        </div>
+      </div>
+      <span class="hidden sm:inline text-lg font-medium">Krungthai</span>
+      <span class="hidden md:inline text-lg font-semibold ml-6">Budget Prep. Tool</span>
+    </div>
+  </div>
+  
+  <div class="navbar-end">
+    <div class="flex items-center gap-2">
+      <!-- Notifications -->
+      <div class="dropdown dropdown-end">
+        <div tabindex="0" role="button" class="btn btn-ghost btn-circle">
+          <div class="indicator">
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 16 16">
+              <path d="M8 16a2 2 0 0 0 1.985-1.75c.017-.137-.097-.25-.235-.25h-3.5c-.138 0-.252.113-.235.25A2 2 0 0 0 8 16z"/>
+              <path d="M8 1.918l-.797.161A4.002 4.002 0 0 0 4 6c0 .628-.134 2.197-.459 3.742-.16.767-.376 1.566-.663 2.258h10.244c-.287-.692-.502-1.49-.663-2.258C12.134 8.197 12 6.628 12 6a4.002 4.002 0 0 0-3.203-3.92L8 1.917z"/>
+            </svg>
+            <span class="badge badge-xs badge-secondary indicator-item"></span>
+          </div>
+        </div>
       </div>
       
-      <button class="text-white hover:text-gray-200">
-        <svg width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
-          <path d="M8 16a2 2 0 0 0 1.985-1.75c.017-.137-.097-.25-.235-.25h-3.5c-.138 0-.252.113-.235.25A2 2 0 0 0 8 16z"/>
-          <path d="M8 1.918l-.797.161A4.002 4.002 0 0 0 4 6c0 .628-.134 2.197-.459 3.742-.16.767-.376 1.566-.663 2.258h10.244c-.287-.692-.502-1.49-.663-2.258C12.134 8.197 12 6.628 12 6a4.002 4.002 0 0 0-3.203-3.92L8 1.917zM14.22 12c.223.447.481.801.78 1H1c.299-.199.557-.553.78-1C2.68 10.2 3 6.88 3 6c0-2.42 1.72-4.44 4.005-4.901a1 1 0 1 1 1.99 0A5.002 5.002 0 0 1 13 6c0 .88.32 4.2 1.22 6z"/>
-        </svg>
-      </button>
-      
-      <div class="text-sm">
+      <!-- User Info -->
+      <div class="hidden lg:flex text-sm">
         <span>(กค123456) ชื่อ นามสกุล | (กค123456) แผนก/ฝ่าย</span>
       </div>
       
-      <button class="bg-white/20 hover:bg-white/30 px-3 py-1 rounded text-sm">
-        ออกจากระบบ
-      </button>
+      <!-- User Menu -->
+      <div class="dropdown dropdown-end">
+        <div tabindex="0" role="button" class="btn btn-ghost btn-sm">
+          <span class="hidden sm:inline">กก</span>
+          <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 16 16">
+            <path d="M7.247 11.14 2.451 5.658C1.885 5.013 2.345 4 3.204 4h9.592a1 1 0 0 1 .753 1.659l-4.796 5.48a1 1 0 0 1-1.506 0z"/>
+          </svg>
+        </div>
+        <ul tabindex="0" class="dropdown-content menu bg-base-100 rounded-box z-[1] w-52 p-2 shadow text-base-content">
+          <li><a>โปรไฟล์</a></li>
+          <li><a>การตั้งค่า</a></li>
+          <li><hr class="my-1"></li>
+          <li><a class="text-error">ออกจากระบบ</a></li>
+        </ul>
+      </div>
     </div>
   </div>
-</nav>
+</div>
 
-<!-- Secondary Navigation -->
-<nav class="bg-gray-50 border-b">
-  <div class="px-6 py-3">
-    <div class="flex items-center gap-6">
-      <button class="flex items-center gap-2 text-sky-600 hover:text-sky-800">
-        <svg width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+<!-- Secondary Navigation - Desktop -->
+<div class="navbar bg-base-200 hidden lg:flex">
+  <div class="navbar-start w-full">
+    <div class="flex gap-2 overflow-x-auto">
+      <a class="btn btn-sm btn-primary">
+        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 16 16">
           <path d="M2 3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v2a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V3z"/>
           <path d="M3 6h10v6a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6z"/>
         </svg>
         รายการทำงาน
-        <svg width="12" height="12" fill="currentColor" viewBox="0 0 16 16">
-          <path d="M2 5.5a.5.5 0 0 1 .5-.5h11a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-11a.5.5 0 0 1-.5-.5v-1z"/>
-          <path d="M4.5 8.5a.5.5 0 0 1 .5-.5h6a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5H5a.5.5 0 0 1-.5-.5v-1z"/>
-          <path d="M6.5 11.5a.5.5 0 0 1 .5-.5h3a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5H7a.5.5 0 0 1-.5-.5v-1z"/>
-        </svg>
-      </button>
+      </a>
       
-      <button class="flex items-center gap-2 text-gray-600 hover:text-gray-800">
-        <svg width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
-          <path d="M3 1a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1V2a1 1 0 0 0-1-1H3zM2 2a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V2z"/>
-          <path d="M6.854 4.146a.5.5 0 1 0-.708.708L7.293 6l-1.147 1.146a.5.5 0 0 0 .708.708L8 6.707l1.146 1.147a.5.5 0 0 0 .708-.708L8.707 6l1.147-1.146a.5.5 0 0 0-.708-.708L8 5.293 6.854 4.146z"/>
+      <a class="btn btn-sm btn-ghost">
+        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 16 16">
+          <path d="M3 1a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1V2a1 1 0 0 0-1-1H3z"/>
         </svg>
         บันทึกรายงาน/โอนงบประมาณ
-        <svg width="12" height="12" fill="currentColor" viewBox="0 0 16 16">
-          <path d="M2 5.5a.5.5 0 0 1 .5-.5h11a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-11a.5.5 0 0 1-.5-.5v-1z"/>
-        </svg>
-      </button>
+      </a>
       
-      <button class="flex items-center gap-2 text-gray-600 hover:text-gray-800">
-        <svg width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
-          <path d="M7 14s-1 0-1-1 1-4 5-4 5 3 5 4-1 1-1 1H7zm4-6a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/>
-          <path d="M5.216 14A2.238 2.238 0 0 1 5 13c0-1.355.68-2.75 1.936-3.72A6.325 6.325 0 0 0 5 9c-4 0-5 3-5 4s1 1 1 1h4.216z"/>
+      <a class="btn btn-sm btn-ghost">
+        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 16 16">
+          <path d="M7 14s-1 0-1-1 1-4 5-4 5 3 5 4-1 1-1 1H7z"/>
           <path d="M4.5 8a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z"/>
         </svg>
         การจัดการด้อยอนุมัติงบ
-        <svg width="12" height="12" fill="currentColor" viewBox="0 0 16 16">
-          <path d="M2 5.5a.5.5 0 0 1 .5-.5h11a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-11a.5.5 0 0 1-.5-.5v-1z"/>
-        </svg>
-      </button>
+      </a>
       
-      <button class="flex items-center gap-2 text-gray-600 hover:text-gray-800">
-        <svg width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
-          <path d="M0 4a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V4zm2-1a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V4a1 1 0 0 0-1-1H2z"/>
-          <path d="M13 5.5a.5.5 0 0 1 .5.5v3a.5.5 0 0 1-.5.5h-2v-1h1V6H9.5v1H8V6a.5.5 0 0 1 .5-.5h4z"/>
+      <a class="btn btn-sm btn-ghost">
+        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 16 16">
+          <path d="M0 4a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V4z"/>
         </svg>
         การรับรองข้อมูล
-        <svg width="12" height="12" fill="currentColor" viewBox="0 0 16 16">
-          <path d="M2 5.5a.5.5 0 0 1 .5-.5h11a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-11a.5.5 0 0 1-.5-.5v-1z"/>
-        </svg>
-      </button>
+      </a>
       
-      <button class="flex items-center gap-2 text-gray-600 hover:text-gray-800">
-        <svg width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
-          <path d="M0 2a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V2zm15 2L9 8l6 6V4zM1 4v8l6-6L1 4z"/>
+      <a class="btn btn-sm btn-ghost">
+        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 16 16">
+          <path d="M0 2a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V2z"/>
         </svg>
         ข้อมูลปรากฏบนเว็บไซต์
-        <svg width="12" height="12" fill="currentColor" viewBox="0 0 16 16">
-          <path d="M2 5.5a.5.5 0 0 1 .5-.5h11a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-11a.5.5 0 0 1-.5-.5v-1z"/>
-        </svg>
-      </button>
+      </a>
       
-      <button class="flex items-center gap-2 text-gray-600 hover:text-gray-800">
-        <svg width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
-          <path d="M14 3a1 1 0 0 1 1 1v8a1 1 0 0 1-1 1H2a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h12zM2 2a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H2z"/>
-          <path d="M6.5 7.5A1.5 1.5 0 0 1 8 6h2a1.5 1.5 0 0 1 1.5 1.5v1A1.5 1.5 0 0 1 10 10H8a1.5 1.5 0 0 1-1.5-1.5v-1z"/>
+      <a class="btn btn-sm btn-ghost">
+        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 16 16">
+          <path d="M14 3a1 1 0 0 1 1 1v8a1 1 0 0 1-1 1H2a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h12z"/>
         </svg>
         รายงาน
-        <svg width="12" height="12" fill="currentColor" viewBox="0 0 16 16">
-          <path d="M2 5.5a.5.5 0 0 1 .5-.5h11a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-11a.5.5 0 0 1-.5-.5v-1z"/>
-        </svg>
-      </button>
+      </a>
     </div>
   </div>
-</nav>
+</div>
 
 <!-- Breadcrumb -->
-<div class="bg-white px-6 py-3 text-sm text-gray-600">
-  รายการทำงาน > รายการทำงาน
+<div class="breadcrumbs text-sm bg-base-100 px-4 py-2">
+  <ul>
+    <li><a>รายการทำงาน</a></li> 
+    <li>รายการทำงาน</li>
+  </ul>
 </div>
 
 <!-- Main Content -->
-<div class="bg-gray-50 min-h-screen">
-  <div class="px-6 py-6">
+<div class="min-h-screen bg-base-200">
+  <div class="container mx-auto px-4 py-6 max-w-7xl">
     <!-- Page Title -->
-    <h1 class="text-2xl font-semibold text-gray-800 mb-8">รายการทำงาน</h1>
+    <h1 class="text-3xl font-bold text-base-content mb-6">รายการทำงาน</h1>
     
     <!-- Search Form -->
-    <div class="bg-white rounded-lg shadow-sm border p-6 mb-8">
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
-        <!-- Report Type -->
-        <div>
-          <label class="block text-sm font-medium text-gray-700 mb-2">
-            ประเภทรายงาน *
-          </label>
-          <select 
-            [(ngModel)]="reportType"
-            class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-1 focus:ring-sky-500 focus:border-sky-500"
+    <div class="card bg-base-100 shadow-xl card-enhanced mb-6">
+      <div class="card-body">
+        <h2 class="card-title mb-4">ค้นหาข้อมูล</h2>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4 mb-6">
+          <!-- Report Type -->
+          <div class="form-control">
+            <label class="label">
+              <span class="label-text font-medium">
+                ประเภทรายงาน <span class="text-error">*</span>
+              </span>
+            </label>
+            <select 
+              class="select select-bordered w-full"
+              [value]="searchFilters().reportType"
+              (change)="onSelectChange('reportType', $event)"
+            >
+              <option value="">----- กรุณาเลือก -----</option>
+            </select>
+          </div>
+          
+          <!-- Position -->
+          <div class="form-control">
+            <label class="label">
+              <span class="label-text font-medium">ตำแหน่ง</span>
+            </label>
+            <select 
+              class="select select-bordered w-full"
+              [value]="searchFilters().position"
+              (change)="onSelectChange('position', $event)"
+            >
+              <option value="">----- กรุณาเลือก -----</option>
+            </select>
+          </div>
+          
+          <!-- Batch ID -->
+          <div class="form-control">
+            <label class="label">
+              <span class="label-text font-medium">Batch ID</span>
+            </label>
+            <input 
+              type="text"
+              class="input input-bordered w-full"
+              [value]="searchFilters().batchId"
+              (input)="onInputChange('batchId', $event)"
+            />
+          </div>
+          
+          <!-- Report Date -->
+          <div class="form-control">
+            <label class="label">
+              <span class="label-text font-medium">วันที่นำเก็บ</span>
+            </label>
+            <input 
+              type="date"
+              class="input input-bordered w-full"
+              [value]="searchFilters().reportDate"
+              (change)="onInputChange('reportDate', $event)"
+            />
+          </div>
+          
+          <!-- Organization Analyst -->
+          <div class="form-control">
+            <label class="label">
+              <span class="label-text font-medium">หน่วยวิเคราะห์หน่วยงาน</span>
+            </label>
+            <select 
+              class="select select-bordered w-full"
+              [value]="searchFilters().orgAnalyst"
+              (change)="onSelectChange('orgAnalyst', $event)"
+            >
+              <option value="">----- กรุณาเลือก -----</option>
+            </select>
+          </div>
+          
+          <!-- Area Analyst -->
+          <div class="form-control">
+            <label class="label">
+              <span class="label-text font-medium">หน่วยวิเคราะห์ปลายทาง</span>
+            </label>
+            <select 
+              class="select select-bordered w-full"
+              [value]="searchFilters().areaAnalyst"
+              (change)="onSelectChange('areaAnalyst', $event)"
+            >
+              <option value="">----- กรุณาเลือก -----</option>
+            </select>
+          </div>
+          
+          <!-- Region Analyst -->
+          <div class="form-control">
+            <label class="label">
+              <span class="label-text font-medium">บัญชีปลายทาง</span>
+            </label>
+            <select 
+              class="select select-bordered w-full"
+              [value]="searchFilters().regionAnalyst"
+              (change)="onSelectChange('regionAnalyst', $event)"
+            >
+              <option value="">----- กรุณาเลือก -----</option>
+            </select>
+          </div>
+        </div>
+        
+        <!-- Action Buttons -->
+        <div class="card-actions justify-end gap-2">
+          <button 
+            class="btn btn-ghost"
+            (click)="resetForm()"
           >
-            <option value="">----- กรุณาเลือก -----</option>
-          </select>
-        </div>
-        
-        <!-- Position -->
-        <div>
-          <label class="block text-sm font-medium text-gray-700 mb-2">
-            ตำแหน่ง
-          </label>
-          <select 
-            [(ngModel)]="position"
-            class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-1 focus:ring-sky-500 focus:border-sky-500"
+            ยกเลิก
+          </button>
+          <button 
+            class="btn btn-primary"
+            [class.loading]="isLoading()"
+            (click)="searchReports()"
           >
-            <option value="">----- กรุณาเลือก -----</option>
-          </select>
+            @if (isLoading()) {
+              <span class="loading loading-spinner loading-sm"></span>
+            }
+            ค้นหา
+          </button>
         </div>
-        
-        <!-- Batch ID -->
-        <div>
-          <label class="block text-sm font-medium text-gray-700 mb-2">
-            Batch ID
-          </label>
-          <input 
-            type="text"
-            [(ngModel)]="batchId"
-            class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-1 focus:ring-sky-500 focus:border-sky-500"
-          />
-        </div>
-        
-        <!-- Report Date -->
-        <div>
-          <label class="block text-sm font-medium text-gray-700 mb-2">
-            วันที่นำเก็บ
-          </label>
-          <input 
-            type="date"
-            [(ngModel)]="reportDate"
-            class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-1 focus:ring-sky-500 focus:border-sky-500"
-            value="2023-04-20"
-          />
-        </div>
-        
-        <!-- Organization Analyst -->
-        <div>
-          <label class="block text-sm font-medium text-gray-700 mb-2">
-            หน่วยวิเคราะห์หน่วยงาน
-          </label>
-          <select 
-            [(ngModel)]="orgAnalyst"
-            class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-1 focus:ring-sky-500 focus:border-sky-500"
-          >
-            <option value="">----- กรุณาเลือก -----</option>
-          </select>
-        </div>
-        
-        <!-- Area Analyst -->
-        <div>
-          <label class="block text-sm font-medium text-gray-700 mb-2">
-            หน่วยวิเคราะห์ปลายทาง
-          </label>
-          <select 
-            [(ngModel)]="areaAnalyst"
-            class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-1 focus:ring-sky-500 focus:border-sky-500"
-          >
-            <option value="">----- กรุณาเลือก -----</option>
-          </select>
-        </div>
-        
-        <!-- Region Analyst -->
-        <div>
-          <label class="block text-sm font-medium text-gray-700 mb-2">
-            บัญชีปลายทาง
-          </label>
-          <select 
-            [(ngModel)]="regionAnalyst"
-            class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-1 focus:ring-sky-500 focus:border-sky-500"
-          >
-            <option value="">----- กรุณาเลือก -----</option>
-          </select>
-        </div>
-      </div>
-      
-      <!-- Action Buttons -->
-      <div class="flex gap-3">
-        <button 
-          (click)="resetForm()"
-          class="px-4 py-2 border border-gray-300 text-gray-700 rounded-md hover:bg-gray-50"
-        >
-          ยกเลิก
-        </button>
-        <button 
-          (click)="searchReports()"
-          class="px-6 py-2 bg-sky-500 text-white rounded-md hover:bg-sky-600"
-        >
-          ค้นหา
-        </button>
       </div>
     </div>
     
     <!-- Group Mail Section -->
-    <div class="bg-white rounded-lg shadow-sm border p-6">
-      <h2 class="text-xl font-semibold text-gray-800 mb-6">Group mail</h2>
-      
-      <!-- Group Mail Form -->
-      <div class="flex items-center gap-4 mb-6">
-        <div>
-          <label class="block text-sm font-medium text-gray-700 mb-2">
-            Group mail Name *
-          </label>
-          <select 
-            [(ngModel)]="groupMailName"
-            class="px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-1 focus:ring-sky-500 focus:border-sky-500"
-          >
-            <option value="">----- กรุณาเลือก -----</option>
-          </select>
+    <div class="card bg-base-100 shadow-xl card-enhanced">
+      <div class="card-body">
+        <h2 class="card-title text-2xl mb-6">Group mail</h2>
+        
+        <!-- Group Mail Form -->
+        <div class="flex flex-col sm:flex-row items-start sm:items-end gap-4 mb-6">
+          <div class="form-control flex-1 min-w-0">
+            <label class="label">
+              <span class="label-text font-medium">
+                Group mail Name <span class="text-error">*</span>
+              </span>
+            </label>
+            <select 
+              class="select select-bordered w-full"
+              [value]="groupMailName()"
+              (change)="onGroupMailChange($event)"
+            >
+              <option value="">----- กรุณาเลือก -----</option>
+            </select>
+          </div>
+          
+          <div class="flex flex-col sm:flex-row gap-2">
+            <button 
+              class="btn btn-outline"
+              (click)="mapGroupMail()"
+            >
+              Map Group mail
+            </button>
+            
+            <button 
+              class="btn btn-outline"
+              (click)="createGroupMail()"
+            >
+              สร้างเงามน Group mail
+            </button>
+          </div>
         </div>
         
-        <button 
-          (click)="mapGroupMail()"
-          class="mt-7 px-4 py-2 border border-gray-300 text-gray-700 rounded-md hover:bg-gray-50"
-        >
-          Map Group mail
-        </button>
+        <!-- Action Buttons -->
+        <div class="flex flex-wrap items-center gap-3 mb-6">
+          <button 
+            class="btn btn-success btn-sm"
+            [disabled]="!hasSelectedItems()"
+            (click)="approveSelected()"
+          >
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 16 16">
+              <path d="M10.97 4.97a.75.75 0 0 1 1.07 1.05l-3.99 4.99a.75.75 0 0 1-1.08.02L4.324 8.384a.75.75 0 1 1 1.06-1.06l2.094 2.093 3.473-4.425a.267.267 0 0 1 .02-.022z"/>
+            </svg>
+            Approve
+          </button>
+          <button 
+            class="btn btn-error btn-sm"
+            [disabled]="!hasSelectedItems()"
+            (click)="deleteSelected()"
+          >
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 16 16">
+              <path d="M2.5 1a1 1 0 0 0-1 1v1a1 1 0 0 0 1 1H3v9a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2V4h.5a1 1 0 0 0 1-1V2a1 1 0 0 0-1-1H10a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1H2.5zm3 4a.5.5 0 0 1 .5.5v7a.5.5 0 0 1-1 0v-7a.5.5 0 0 1 .5-.5zM8 5a.5.5 0 0 1 .5.5v7a.5.5 0 0 1-1 0v-7A.5.5 0 0 1 8 5zm3 .5v7a.5.5 0 0 1-1 0v-7a.5.5 0 0 1 1 0z"/>
+            </svg>
+            Delete
+          </button>
+          <button 
+            class="btn btn-neutral btn-sm"
+            [disabled]="!hasSelectedItems()"
+            (click)="rejectSelected()"
+          >
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 16 16">
+              <path d="M2.146 2.854a.5.5 0 1 1 .708-.708L8 7.293l5.146-5.147a.5.5 0 0 1 .708.708L8.707 8l5.147 5.146a.5.5 0 0 1-.708.708L8 8.707l-5.146 5.147a.5.5 0 0 1-.708-.708L7.293 8 2.146 2.854Z"/>
+            </svg>
+            Reject
+          </button>
+          <div class="ml-auto text-sm text-base-content/70">
+            @if (hasSelectedItems()) {
+              <span class="badge badge-info">{{ selectedItems().length }} รายการที่เลือก</span>
+            }
+            <span>แกล้ยข้อมูล / ย้อนค้าเกาี</span>
+          </div>
+        </div>
         
-        <button 
-          (click)="createGroupMail()"
-          class="mt-7 px-4 py-2 border border-gray-300 text-gray-700 rounded-md hover:bg-gray-50"
-        >
-          สร้างเงามน Group mail
-        </button>
-      </div>
-      
-      <!-- Action Buttons -->
-      <div class="flex items-center gap-3 mb-4">
-        <button 
-          (click)="approveSelected()"
-          class="px-4 py-2 bg-green-500 text-white rounded-md hover:bg-green-600"
-        >
-          Approve
-        </button>
-        <button 
-          (click)="deleteSelected()"
-          class="px-4 py-2 bg-red-500 text-white rounded-md hover:bg-red-600"
-        >
-          Delete
-        </button>
-        <button 
-          (click)="rejectSelected()"
-          class="px-4 py-2 bg-gray-500 text-white rounded-md hover:bg-gray-600"
-        >
-          × Reject
-        </button>
-        <span class="text-sm text-gray-600 ml-auto">แกล้ยข้อมูล / ย้อนค้าเกาี</span>
-      </div>
-      
-      <!-- Data Table -->
-      <div class="overflow-x-auto">
-        <table class="w-full border-collapse">
-          <thead>
-            <tr class="bg-sky-500 text-white">
-              <th class="border border-sky-600 px-3 py-2 text-center w-12">
-                <input type="checkbox" class="rounded">
-              </th>
-              <th class="border border-sky-600 px-3 py-2 text-center">จัดการ/ปน</th>
-              <th class="border border-sky-600 px-3 py-2 text-center">ชื่อ Group mail</th>
-              <th class="border border-sky-600 px-3 py-2 text-center">สถานะ</th>
-              <th class="border border-sky-600 px-3 py-2 text-center">จำนวนเป็น</th>
-              <th class="border border-sky-600 px-3 py-2 text-center">รายละเอียด</th>
-              <th class="border border-sky-600 px-3 py-2 text-center">สถานะส่งเมล</th>
-              <th class="border border-sky-600 px-3 py-2 text-center">แตจักให้ข้อมูล</th>
-              <th class="border border-sky-600 px-3 py-2 text-center">วันที่นำเก็บ</th>
-              <th class="border border-sky-600 px-3 py-2 text-center">วันทำงานเขตบวกผล</th>
-              <th class="border border-sky-600 px-3 py-2 text-center">หมายเหตุ Batch</th>
-            </tr>
-          </thead>
-          <tbody>
-            <!-- Empty state -->
-            <tr>
-              <td colspan="11" class="border border-gray-300 px-3 py-8 text-center text-gray-500">
-                ไม่มีข้อมูลตามเงื่อนไข
-              </td>
-            </tr>
-          </tbody>
-        </table>
+        <!-- Data Table -->
+        <div class="overflow-x-auto table-container">
+          <table class="table table-zebra table-sm">
+            <thead>
+              <tr class="bg-primary text-primary-content">
+                <th class="w-12">
+                  <input 
+                    type="checkbox" 
+                    class="checkbox checkbox-sm"
+                    [checked]="allItemsSelected()"
+                    (change)="toggleAllSelection()"
+                  >
+                </th>
+                <th class="text-center">จัดการ/ปน</th>
+                <th class="text-center">ชื่อ Group mail</th>
+                <th class="text-center">สถานะ</th>
+                <th class="text-center">จำนวนเป็น</th>
+                <th class="text-center">รายละเอียด</th>
+                <th class="text-center">สถานะส่งเมล</th>
+                <th class="text-center">แตจักให้ข้อมูล</th>
+                <th class="text-center">วันที่นำเก็บ</th>
+                <th class="text-center">วันทำงานเขตบวกผล</th>
+                <th class="text-center">หมายเหตุ Batch</th>
+              </tr>
+            </thead>
+            <tbody>
+              @if (groupMailData().length === 0) {
+                <tr>
+                  <td colspan="11" class="text-center py-8 text-base-content/50">
+                    <div class="flex flex-col items-center gap-2">
+                      <svg class="w-12 h-12 text-base-content/30" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                      </svg>
+                      <span>ไม่มีข้อมูลตามเงื่อนไข</span>
+                    </div>
+                  </td>
+                </tr>
+              } @else {
+                @for (item of groupMailData(); track item.id) {
+                  <tr [class.bg-base-200]="item.selected">
+                    <td>
+                      <input 
+                        type="checkbox" 
+                        class="checkbox checkbox-sm"
+                        [checked]="item.selected"
+                        (change)="toggleItemSelection(item.id)"
+                      >
+                    </td>
+                    <td class="text-center">
+                      <div class="dropdown dropdown-end">
+                        <div tabindex="0" role="button" class="btn btn-ghost btn-xs">
+                          <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 16 16">
+                            <path d="M3 9.5a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm5 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm5 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3z"/>
+                          </svg>
+                        </div>
+                        <ul tabindex="0" class="dropdown-content menu bg-base-100 rounded-box z-[1] w-32 p-2 shadow">
+                          <li><a class="text-xs">แก้ไข</a></li>
+                          <li><a class="text-xs">ดู</a></li>
+                          <li><a class="text-xs text-error">ลบ</a></li>
+                        </ul>
+                      </div>
+                    </td>
+                    <td class="text-center">{{ item.name }}</td>
+                    <td class="text-center">
+                      <span class="badge badge-sm" 
+                            [class]="item.status === 'active' ? 'badge-success' : 'badge-warning'">
+                        {{ item.status }}
+                      </span>
+                    </td>
+                    <td class="text-center">{{ item.count }}</td>
+                    <td class="text-center">{{ item.details }}</td>
+                    <td class="text-center">
+                      <span class="badge badge-sm badge-info">{{ item.emailStatus }}</span>
+                    </td>
+                    <td class="text-center">{{ item.dataUpdate }}</td>
+                    <td class="text-center">{{ item.collectDate }}</td>
+                    <td class="text-center">{{ item.workDate }}</td>
+                    <td class="text-center">{{ item.batchNote }}</td>
+                  </tr>
+                }
+              }
+            </tbody>
+          </table>
+        </div>
       </div>
     </div>
   </div>

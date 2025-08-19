@@ -1,91 +1,98 @@
-/* Home component styles matching the mockup */
+/* Home component custom styles for DaisyUI enhancement */
 
-/* Responsive table handling */
-.overflow-x-auto {
+/* Custom scrollbar for tables */
+.table-container {
   scrollbar-width: thin;
-  scrollbar-color: #cbd5e1 #f1f5f9;
+  scrollbar-color: hsl(var(--bc) / 0.2) hsl(var(--b1));
 }
 
-.overflow-x-auto::-webkit-scrollbar {
+.table-container::-webkit-scrollbar {
   height: 6px;
 }
 
-.overflow-x-auto::-webkit-scrollbar-track {
-  background: #f1f5f9;
+.table-container::-webkit-scrollbar-track {
+  background: hsl(var(--b1));
 }
 
-.overflow-x-auto::-webkit-scrollbar-thumb {
-  background: #cbd5e1;
+.table-container::-webkit-scrollbar-thumb {
+  background: hsl(var(--bc) / 0.2);
   border-radius: 3px;
 }
 
-.overflow-x-auto::-webkit-scrollbar-thumb:hover {
-  background: #94a3b8;
+.table-container::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--bc) / 0.3);
 }
 
-/* Table styling */
-table {
-  min-width: 1200px;
+/* Enhanced card shadows for better depth */
+.card-enhanced {
+  box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+  transition: box-shadow 0.3s ease-in-out;
 }
 
-th {
-  font-weight: 500;
-  font-size: 14px;
-  white-space: nowrap;
+.card-enhanced:hover {
+  box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
 }
 
-td {
-  font-size: 14px;
+/* Smooth transitions for interactive elements */
+.btn, .select, .input {
+  transition: all 0.2s ease-in-out;
 }
 
-/* Mobile responsive adjustments */
+/* Custom badge animations */
+.badge {
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Table row hover effects */
+.table tbody tr:hover {
+  background-color: hsl(var(--b2));
+  transition: background-color 0.2s ease-in-out;
+}
+
+/* Mobile-specific adjustments */
 @media (max-width: 768px) {
-  .grid-cols-1.md\\:grid-cols-2.lg\\:grid-cols-4 {
-    grid-template-columns: repeat(1, minmax(0, 1fr));
+  .mobile-stack > * {
+    width: 100%;
   }
   
-  .px-6 {
-    padding-left: 1rem;
-    padding-right: 1rem;
+  .table {
+    font-size: 0.875rem;
   }
   
-  table {
-    min-width: 800px;
-  }
-  
-  th, td {
-    font-size: 12px;
-    padding: 0.5rem;
+  .card-body {
+    padding: 1rem;
   }
 }
 
-/* Focus states for accessibility */
-select:focus,
-input:focus {
-  outline: none;
-  border-color: #0ea5e9;
-  box-shadow: 0 0 0 1px #0ea5e9;
+/* Loading state animations */
+.loading-overlay {
+  position: relative;
 }
 
-/* Button hover effects */
-button {
-  transition: all 0.2s ease;
+.loading-overlay::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: hsl(var(--b1) / 0.8);
+  backdrop-filter: blur(2px);
+  z-index: 10;
+  border-radius: inherit;
 }
 
-button:hover {
-  transform: translateY(-1px);
-}
-
-/* Custom checkbox styling */
-input[type="checkbox"] {
-  accent-color: #0ea5e9;
-}
-
-/* Navigation dropdown arrow styling */
-.dropdown-arrow {
-  transition: transform 0.2s ease;
-}
-
-.dropdown-open .dropdown-arrow {
-  transform: rotate(180deg);
+/* Enhanced focus states for accessibility */
+.select:focus,
+.input:focus {
+  outline: 2px solid hsl(var(--p));
+  outline-offset: 2px;
 }
