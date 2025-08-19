@@ -1,32 +1,80 @@
-# Ng20App1
+# Budget Prep Tool - Angular 20 Application
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 20.0.5.
+A modern, scalable Angular application for budget preparation and management.
 
-## Development server
+## 🏗️ Architecture & Folder Structure
 
-To start a local development server, run:
+This application follows Angular best practices with a clean, scalable architecture:
 
-```bash
-ng serve
+```
+src/app/
+├── core/                    # Core functionality (singletons)
+│   ├── guards/             # Route guards
+│   │   ├── auth.guard.ts   # Authentication guard
+│   │   └── index.ts
+│   ├── services/           # Core services
+│   │   ├── auth.service.ts # Authentication service
+│   │   └── index.ts
+│   └── index.ts
+├── features/               # Feature modules
+│   ├── auth/              # Authentication feature
+│   │   ├── login.component.ts
+│   │   ├── login.component.html
+│   │   └── login.component.css
+│   └── home/              # Home/Dashboard feature
+│       ├── home.component.ts
+│       ├── home.component.html
+│       └── home.component.css
+├── shared/                # Shared resources
+│   ├── interfaces/        # TypeScript interfaces
+│   │   ├── auth.interface.ts
+│   │   ├── home.interface.ts
+│   │   └── index.ts
+│   ├── utils/            # Utility functions
+│   │   ├── common.utils.ts
+│   │   └── index.ts
+│   └── index.ts
+├── app.config.ts         # Application configuration
+├── app.routes.ts         # Route definitions
+├── app.ts               # Root component
+├── app.html             # Root template
+└── app.css              # Root styles
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+## 🚀 Features
 
-## Code scaffolding
+- **Modern Angular 20** with standalone components
+- **Signal-based state management** for reactive UI
+- **Lazy loading** for optimal performance
+- **Type-safe** with TypeScript interfaces
+- **Authentication system** with guards
+- **Responsive design** using Tailwind CSS
+- **Clean architecture** following Angular best practices
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+## 🛠️ Technology Stack
+
+- **Angular 20** - Latest Angular framework
+- **TypeScript** - Type-safe development
+- **Tailwind CSS** - Utility-first CSS framework
+- **DaisyUI** - Component library for Tailwind
+- **Jest** - Testing framework
+- **Bun** - Fast JavaScript runtime and package manager
+
+## 📦 Installation
 
 ```bash
-ng generate component component-name
+# Install dependencies
+bun install
+
+# Start development server
+bun run start
+
+# Run tests
+bun run test
+
+# Build for production
+bun run build
 ```
-
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
-```bash
-ng generate --help
-```
-
-## Building
 
 To build the project run:
 

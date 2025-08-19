@@ -1,0 +1,33 @@
+/* Login component styles to match mockup */
+
+/* Hero background styling */
+.hero-bg {
+  background-image: url('/assets/247.png');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+/* Mobile responsive adjustments */
+@media (max-width: 1024px) {
+  .hero-bg {
+    display: none !important;
+  }
+}
+
+/* Loading state styles */
+.loading {
+  opacity: 0.7;
+  pointer-events: none;
+}
+
+/* Form field focus styles */
+input:focus {
+  box-shadow: 0 0 0 3px rgb(14 165 233 / 0.1);
+}
+
+/* Button disabled state */
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}

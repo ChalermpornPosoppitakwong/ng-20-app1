@@ -1,14 +1,22 @@
 {
-  "name": "ng-20-app1",
-  "version": "0.0.0",
+  "name": "budget-prep-tool",
+  "version": "1.0.0",
+  "description": "A modern Angular application for budget preparation and management",
   "scripts": {
     "ng": "ng",
-    "start": "ng serve",
+    "start": "ng serve --open",
+    "start:prod": "ng serve --configuration production",
     "build": "ng build",
+    "build:prod": "ng build --configuration production",
     "watch": "ng build --watch --configuration development",
     "test": "jest",
     "test:watch": "jest --watch",
-    "test:coverage": "jest --coverage"
+    "test:coverage": "jest --coverage",
+    "lint": "ng lint",
+    "format": "prettier --write \"src/**/*.{ts,html,css,scss,json,md}\"",
+    "format:check": "prettier --check \"src/**/*.{ts,html,css,scss,json,md}\"",
+    "serve:coverage": "http-server coverage/lcov-report -p 8080 -o",
+    "analyze": "ng build --stats-json && bunx webpack-bundle-analyzer dist/budget-prep-tool/stats.json"
   },
   "prettier": {
     "overrides": [

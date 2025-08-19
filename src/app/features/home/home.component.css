@@ -1,0 +1,98 @@
+/* Home component custom styles for DaisyUI enhancement */
+
+/* Custom scrollbar for tables */
+.table-container {
+  scrollbar-width: thin;
+  scrollbar-color: hsl(var(--bc) / 0.2) hsl(var(--b1));
+}
+
+.table-container::-webkit-scrollbar {
+  height: 6px;
+}
+
+.table-container::-webkit-scrollbar-track {
+  background: hsl(var(--b1));
+}
+
+.table-container::-webkit-scrollbar-thumb {
+  background: hsl(var(--bc) / 0.2);
+  border-radius: 3px;
+}
+
+.table-container::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--bc) / 0.3);
+}
+
+/* Enhanced card shadows for better depth */
+.card-enhanced {
+  box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+  transition: box-shadow 0.3s ease-in-out;
+}
+
+.card-enhanced:hover {
+  box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+}
+
+/* Smooth transitions for interactive elements */
+.btn, .select, .input {
+  transition: all 0.2s ease-in-out;
+}
+
+/* Custom badge animations */
+.badge {
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Table row hover effects */
+.table tbody tr:hover {
+  background-color: hsl(var(--b2));
+  transition: background-color 0.2s ease-in-out;
+}
+
+/* Mobile-specific adjustments */
+@media (max-width: 768px) {
+  .mobile-stack > * {
+    width: 100%;
+  }
+  
+  .table {
+    font-size: 0.875rem;
+  }
+  
+  .card-body {
+    padding: 1rem;
+  }
+}
+
+/* Loading state animations */
+.loading-overlay {
+  position: relative;
+}
+
+.loading-overlay::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: hsl(var(--b1) / 0.8);
+  backdrop-filter: blur(2px);
+  z-index: 10;
+  border-radius: inherit;
+}
+
+/* Enhanced focus states for accessibility */
+.select:focus,
+.input:focus {
+  outline: 2px solid hsl(var(--p));
+  outline-offset: 2px;
+}
