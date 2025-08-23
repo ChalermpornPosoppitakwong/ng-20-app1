@@ -1,392 +1,302 @@
-<!-- Top Navigation Bar -->
-<div class="bg-cyan-500 text-white sticky top-0 z-50 shadow-lg">
-  <div class="container mx-auto px-4">
-    <div class="flex items-center justify-between h-16">
-      <!-- Logo and Title -->
-      <div class="flex items-center gap-4">
-        <div class="w-10 h-10 bg-white rounded-full flex items-center justify-center">
-          <img src="/assets/247.png" alt="Krungthai" class="w-8 h-8" />
-        </div>
-        <div class="flex items-center gap-6">
-          <span class="text-xl font-bold">Krungthai</span>
-          <span class="text-lg font-medium hidden md:block">Budget Prep. Tool</span>
+<div class="min-h-screen bg-[#F5F6FA]">
+  <!-- Header -->
+  <header class="bg-white border-b border-gray-200 h-16 flex items-center justify-between px-6 sticky top-0 z-50 bg-blue-500">
+    <!-- Left: Logo and Menu Toggle -->
+    <div class="flex items-center gap-4">
+      <button 
+        class="lg:hidden p-2 hover:bg-gray-100 rounded"
+        (click)="toggleSidebar()">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+        </svg>
+      </button>
+      
+      <div class="flex items-center gap-3">
+        <img src="/assets/Logo/RGB Logo Eng-Thai Horizon 1.png" alt="Krungthai Logo" class="h-10 w-auto">
+        <div class="text-sm">
+          <span class="text-gray-500">กรุงไทย</span>
         </div>
       </div>
+    </div>
+
+    <!-- Center: Application Title -->
+    <div class="hidden md:flex flex-col items-center">
+      <h1 class="text-[#009CDE] text-xl font-bold">Budget Preb. Tool</h1>
+      <p class="text-gray-600 text-sm">ระบบบริหารงบประมาณประจำปี</p>
+    </div>
+
+    <!-- Right: User Info and Actions -->
+    <div class="flex items-center gap-4">
+      <!-- Notifications -->
+      <button class="p-2 hover:bg-gray-100 rounded-full relative">
+        <svg class="w-6 h-6 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-3.405-3.405A8.001 8.001 0 0115 17zm-7 0H3l3.405-3.405A8.001 8.001 0 018 17z"></path>
+        </svg>
+      </button>
+
+      <!-- Settings -->
+      <button class="p-2 hover:bg-gray-100 rounded-full">
+        <svg class="w-6 h-6 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path>
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+        </svg>
+      </button>
+
+      <!-- User Info -->
+      <div class="flex items-center gap-2">
+        <div class="w-8 h-8 bg-blue-500 rounded-full flex items-center justify-center">
+          <span class="text-white text-sm font-medium">ผ</span>
+        </div>
+        <span class="text-sm text-gray-700 hidden sm:block">ชื่อผู้ใช้งาน</span>
+        <svg class="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+        </svg>
+      </div>
+    </div>
+  </header>
+
+  <div class="flex">
+    <!-- Mobile sidebar backdrop -->
+    <div 
+      class="lg:hidden fixed inset-0 z-30 bg-black bg-opacity-50 transition-opacity"
+      [class.opacity-0]="mobileMenuHidden()"
+      [class.opacity-100]="!mobileMenuHidden()"
+      [class.pointer-events-none]="mobileMenuHidden()"
+      (click)="closeMobileMenu()">
+    </div>
+
+    <!-- Sidebar -->
+    <aside 
+      class="fixed lg:static inset-y-0 left-0 z-40 bg-white border-r border-gray-200 transition-all duration-300 ease-in-out overflow-y-auto"
+      [class.w-64]="!sidebarCollapsed()"
+      [class.w-16]="sidebarCollapsed()"
+      [class.-translate-x-full]="mobileMenuHidden()"
+      [class.translate-x-0]="!mobileMenuHidden()"
+      style="top: 64px; height: calc(100vh - 64px);">
       
-      <!-- Right side controls -->
-      <div class="flex items-center gap-4">
-        <!-- Signal indicator -->
-        <div class="flex items-center gap-2 text-sm">
-          <div class="flex">
-            <div class="w-1 h-4 bg-white mr-1"></div>
-            <div class="w-1 h-4 bg-white mr-1"></div>
-            <div class="w-1 h-4 bg-white mr-1"></div>
-          </div>
-          <span>+</span>
-        </div>
-        
-        <!-- Notification bell -->
-        <div class="relative">
-          <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
-            <path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.9 2 2 2zm6-6v-5c0-3.07-1.64-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.63 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z"/>
+      <!-- Sidebar Toggle Button -->
+      <div class="p-4 border-b border-gray-200">
+        <button 
+          class="hidden lg:flex items-center justify-center w-8 h-8 rounded hover:bg-gray-100 transition-colors"
+          (click)="toggleSidebar()">
+          <svg class="w-5 h-5 text-gray-600 transition-transform" [class.rotate-180]="sidebarCollapsed()" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
           </svg>
-        </div>
-        
-        <!-- User info -->
-        <div class="text-sm hidden lg:block">
-          <div>(กค123456) ชื่อ นามสกุล | (กค123456) แผนก/ฝ่าย</div>
-        </div>
-        
-        <!-- Language toggle -->
-        <button class="bg-blue-600 px-3 py-1 rounded text-sm font-medium">
-          ไทยการาซี
         </button>
       </div>
-    </div>
-  </div>
-</div>
 
-<!-- Secondary Navigation Menu -->
-<div class="bg-blue-600 text-white">
-  <div class="container mx-auto px-4">
-    <div class="flex items-center h-12 overflow-x-auto">
-      <div class="flex gap-6 whitespace-nowrap">
-        <a href="#" class="text-yellow-300 font-medium flex items-center gap-2 py-2 border-b-2 border-yellow-300">
-          <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
-            <path d="M3 13h8V3H3v10zm0 8h8v-6H3v6zm10 0h8V11h-8v10zm0-18v6h8V3h-8z"/>
-          </svg>
-          รายการทำงาน
-        </a>
-        
-        <a href="#" class="hover:text-yellow-300 transition-colors flex items-center gap-2 py-2">
-          <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
-            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6z"/>
-          </svg>
-          บันทึกรายงาน/โอนงบประมาณ
-        </a>
-        
-        <a href="#" class="hover:text-yellow-300 transition-colors flex items-center gap-2 py-2">
-          <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
-            <path d="M16 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0zM12 14a7 7 0 0 0-7 7h14a7 7 0 0 0-7-7z"/>
-          </svg>
-          การจัดการด้อยอนุมัติงบ
-        </a>
-        
-        <a href="#" class="hover:text-yellow-300 transition-colors flex items-center gap-2 py-2">
-          <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
-            <path d="M9 12l2 2 4-4m6 2a9 9 0 1 1-18 0 9 9 0 0 1 18 0z"/>
-          </svg>
-          การรับรองข้อมูล
-        </a>
-        
-        <a href="#" class="hover:text-yellow-300 transition-colors flex items-center gap-2 py-2">
-          <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
-            <path d="M21 12a9 9 0 0 1-9 9m9-9a9 9 0 0 0-9-9m9 9H3m9 9a9 9 0 0 1-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 0 1 9-9"/>
-          </svg>
-          ข้อมูลปรากฏบนเว็บไซต์
-        </a>
-        
-        <a href="#" class="hover:text-yellow-300 transition-colors flex items-center gap-2 py-2">
-          <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
-            <path d="M9 17H7v-7h2v7zm4 0h-2V7h2v10zm4 0h-2v-4h2v4zm2-5v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v6z"/>
-          </svg>
-          รายงาน
-        </a>
-      </div>
-    </div>
-  </div>
-</div>
+      <!-- Navigation Menu -->
+      <nav class="py-4">
+        <div class="space-y-1">
+          <a href="#" 
+             class="flex items-center px-4 py-3 text-gray-700 hover:bg-gray-50 hover:text-blue-600 transition-colors">
+            <svg class="w-5 h-5 min-w-[1.25rem] mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v10a2 2 0 002 2h8a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"></path>
+            </svg>
+            <span class="whitespace-nowrap overflow-hidden" [class.opacity-0]="sidebarCollapsed()">รายการงบประมาณ</span>
+          </a>
 
-<!-- Breadcrumb -->
-<div class="bg-gray-100 border-b">
-  <div class="container mx-auto px-4 py-2">
-    <div class="flex items-center text-sm text-gray-600">
-      <a href="#" class="text-blue-600 hover:underline">รายการทำงาน</a>
-      <span class="mx-2">></span>
-      <span>รายการทำงาน</span>
-    </div>
-  </div>
-</div>
+          <a href="#" 
+             class="flex items-center px-4 py-3 text-gray-700 hover:bg-gray-50 hover:text-blue-600 transition-colors">
+            <svg class="w-5 h-5 min-w-[1.25rem] mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path>
+            </svg>
+            <span class="whitespace-nowrap overflow-hidden" [class.opacity-0]="sidebarCollapsed()">บันทึกกิจกรรม</span>
+          </a>
 
-<!-- Main Content -->
-<div class="min-h-screen bg-gray-50">
-  <div class="container mx-auto px-4 py-6 max-w-7xl">
-    <!-- Page Title -->
-    <h1 class="text-2xl font-bold text-gray-800 mb-6">รายการทำงาน</h1>
-    
-    <!-- Search Form -->
-    <div class="bg-white rounded-lg shadow-md mb-6">
-      <div class="p-6">
-        <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4 mb-6">
-          <!-- Report Type -->
-          <div class="form-group">
-            <label class="block text-sm font-medium text-gray-700 mb-2">
-              ประเภทรายงาน <span class="text-red-500">*</span>
-            </label>
-            <select 
-              class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-              [value]="searchFilters().reportType"
-              (change)="onSelectChange('reportType', $event)"
-            >
-              <option value="">----- กรุณาเลือก -----</option>
-            </select>
-          </div>
-          
-          <!-- Position -->
-          <div class="form-group">
-            <label class="block text-sm font-medium text-gray-700 mb-2">ตำแหน่ง</label>
-            <select 
-              class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-              [value]="searchFilters().position"
-              (change)="onSelectChange('position', $event)"
-            >
-              <option value="">----- กรุณาเลือก -----</option>
-            </select>
-          </div>
-          
-          <!-- Batch ID -->
-          <div class="form-group">
-            <label class="block text-sm font-medium text-gray-700 mb-2">Batch ID</label>
-            <input 
-              type="text"
-              class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-              [value]="searchFilters().batchId"
-              (input)="onInputChange('batchId', $event)"
-            />
-          </div>
-          
-          <!-- Report Date -->
-          <div class="form-group">
-            <label class="block text-sm font-medium text-gray-700 mb-2">วันที่นำเก็บ</label>
-            <input 
-              type="date"
-              class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-              [value]="searchFilters().reportDate"
-              (change)="onInputChange('reportDate', $event)"
-            />
-          </div>
-          
-          <!-- Organization Analyst -->
-          <div class="form-group">
-            <label class="block text-sm font-medium text-gray-700 mb-2">หน่วยวิเคราะห์หน่วยงาน</label>
-            <select 
-              class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-              [value]="searchFilters().orgAnalyst"
-              (change)="onSelectChange('orgAnalyst', $event)"
-            >
-              <option value="">----- กรุณาเลือก -----</option>
-            </select>
-          </div>
-          
-          <!-- Area Analyst -->
-          <div class="form-group">
-            <label class="block text-sm font-medium text-gray-700 mb-2">หน่วยวิเคราะห์ปลายทาง</label>
-            <select 
-              class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-              [value]="searchFilters().areaAnalyst"
-              (change)="onSelectChange('areaAnalyst', $event)"
-            >
-              <option value="">----- กรุณาเลือก -----</option>
-            </select>
-          </div>
-          
-          <!-- Region Analyst -->
-          <div class="form-group">
-            <label class="block text-sm font-medium text-gray-700 mb-2">บัญชีปลายทาง</label>
-            <select 
-              class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-              [value]="searchFilters().regionAnalyst"
-              (change)="onSelectChange('regionAnalyst', $event)"
-            >
-              <option value="">----- กรุณาเลือก -----</option>
-            </select>
-          </div>
+          <a href="#" 
+             class="flex items-center px-4 py-3 text-gray-700 hover:bg-gray-50 hover:text-blue-600 transition-colors">
+            <svg class="w-5 h-5 min-w-[1.25rem] mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path>
+            </svg>
+            <span class="whitespace-nowrap overflow-hidden" [class.opacity-0]="sidebarCollapsed()">การจัดการ Adhoc</span>
+          </a>
+
+          <a href="#" 
+             class="flex items-center px-4 py-3 text-gray-700 hover:bg-gray-50 hover:text-blue-600 transition-colors">
+            <svg class="w-5 h-5 min-w-[1.25rem] mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path>
+            </svg>
+            <span class="whitespace-nowrap overflow-hidden" [class.opacity-0]="sidebarCollapsed()">การจัดการข้อมูลผู้ใช้งาน</span>
+          </a>
+
+          <!-- Active Menu Item -->
+          <a href="#"
+             class="flex items-center px-4 py-3 bg-[#009CDE] text-white">
+            <svg class="w-5 h-5 min-w-[1.25rem] mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4"></path>
+            </svg>
+            <span class="whitespace-nowrap overflow-hidden" [class.opacity-0]="sidebarCollapsed()">การจัดการข้อมูล</span>
+          </a>
+
+          <a href="#" 
+             class="flex items-center px-4 py-3 text-gray-700 hover:bg-gray-50 hover:text-blue-600 transition-colors">
+            <svg class="w-5 h-5 min-w-[1.25rem] mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"></path>
+            </svg>
+            <span class="whitespace-nowrap overflow-hidden" [class.opacity-0]="sidebarCollapsed()">การประมวลผลพื้นที่</span>
+          </a>
+
+          <a href="#" 
+             class="flex items-center px-4 py-3 text-gray-700 hover:bg-gray-50 hover:text-blue-600 transition-colors">
+            <svg class="w-5 h-5 min-w-[1.25rem] mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+            </svg>
+            <span class="whitespace-nowrap overflow-hidden" [class.opacity-0]="sidebarCollapsed()">รายงาน</span>
+          </a>
         </div>
-        
-        <!-- Action Buttons -->
-        <div class="flex justify-end gap-3">
-          <button 
-            class="px-6 py-2 border border-gray-300 text-gray-700 rounded-md hover:bg-gray-50 transition-colors"
-            (click)="resetForm()"
-          >
-            ยกเลิก
-          </button>
-          <button 
-            class="px-6 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700 transition-colors flex items-center gap-2"
-            [disabled]="isLoading()"
-            (click)="searchReports()"
-          >
-            @if (isLoading()) {
-              <div class="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin"></div>
-            }
-            ค้นหา
-          </button>
-        </div>
-      </div>
-    </div>
-    
-    <!-- Group Mail Section -->
-    <div class="bg-white rounded-lg shadow-md">
-      <div class="p-6">
-        <h2 class="text-xl font-bold text-gray-800 mb-6">Group mail</h2>
-        
-        <!-- Group Mail Form -->
-        <div class="flex flex-col lg:flex-row items-start lg:items-end gap-4 mb-6">
-          <div class="flex-1 min-w-0">
-            <label class="block text-sm font-medium text-gray-700 mb-2">
-              Group mail Name <span class="text-red-500">*</span>
-            </label>
-            <select 
-              class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-              [value]="groupMailName()"
-              (change)="onGroupMailChange($event)"
-            >
-              <option value="">----- กรุณาเลือก -----</option>
-            </select>
-          </div>
-          
-          <div class="flex flex-col sm:flex-row gap-3">
-            <button 
-              class="px-4 py-2 border border-gray-300 text-gray-700 rounded-md hover:bg-gray-50 transition-colors"
-              (click)="mapGroupMail()"
-            >
-              Map Group mail
-            </button>
+      </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 min-h-screen bg-[#F5F6FA] transition-all duration-300 ease-in-out"
+          [class.lg:ml-0]="!sidebarCollapsed()"
+          [class.lg:ml-0]="sidebarCollapsed()">
+      <div class="p-6" style="min-height: calc(100vh - 64px);">
+        <!-- Breadcrumb Navigation -->
+        <nav class="flex items-center text-sm text-gray-600 mb-4">
+          <span>การจัดการข้อมูล</span>
+          <svg class="w-4 h-4 mx-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+          </svg>
+          <span class="text-gray-900 font-medium">การจัดการ User PBD</span>
+        </nav>
+
+        <!-- Page Title -->
+        <h1 class="text-2xl font-bold text-gray-900 mb-6">การจัดการ User PBD</h1>
+
+        <!-- Search and Filter Section -->
+        <div class="bg-white rounded-lg shadow-sm p-6 mb-6">
+          <div class="flex flex-wrap items-end gap-4">
+            <div class="min-w-48">
+              <label for="searchType" class="block text-sm font-medium text-gray-700 mb-2">ค้นหาโดย *</label>
+              <select 
+                id="searchType" 
+                [value]="searchType()" 
+                (change)="setSearchType($any($event.target).value)"
+                class="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-[#009CDE] focus:border-[#009CDE]">
+                <option value="">กรุณาเลือก</option>
+                <option value="username">รหัสผู้ใช้งาน</option>
+                <option value="fullname">ชื่อผู้ใช้งาน</option>
+                <option value="department">รหัสหน่วยงาน</option>
+              </select>
+            </div>
+            
+            <div class="min-w-48">
+              <label for="batchId" class="block text-sm font-medium text-gray-700 mb-2">Batch ID</label>
+              <input 
+                type="text" 
+                id="batchId" 
+                [value]="batchId()" 
+                (input)="setBatchId($any($event.target).value)"
+                class="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-[#009CDE] focus:border-[#009CDE]"
+                placeholder="">
+            </div>
             
             <button 
-              class="px-4 py-2 border border-gray-300 text-gray-700 rounded-md hover:bg-gray-50 transition-colors"
-              (click)="createGroupMail()"
-            >
-              สร้างเงามน Group mail
+              type="button" 
+              class="px-4 py-2 bg-[#009CDE] text-white rounded-md hover:bg-[#007ab8] focus:ring-2 focus:ring-[#009CDE] focus:ring-offset-2 flex items-center gap-2"
+              (click)="search()">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+              </svg>
+              ค้นหา
             </button>
           </div>
         </div>
-        
+
         <!-- Action Buttons -->
-        <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
-          <div class="flex flex-wrap gap-2">
-            <button 
-              class="px-4 py-2 bg-green-600 text-white rounded-md hover:bg-green-700 transition-colors flex items-center gap-2 text-sm"
-              [disabled]="!hasSelectedItems()"
-              (click)="approveSelected()"
-            >
-              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
-                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
-              </svg>
-              Approve
-            </button>
-            <button 
-              class="px-4 py-2 bg-red-600 text-white rounded-md hover:bg-red-700 transition-colors flex items-center gap-2 text-sm"
-              [disabled]="!hasSelectedItems()"
-              (click)="deleteSelected()"
-            >
-              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
-                <path fill-rule="evenodd" d="M9 2a1 1 0 00-.894.553L7.382 4H4a1 1 0 000 2v10a2 2 0 002 2h8a2 2 0 002-2V6a1 1 0 100-2h-3.382l-.724-1.447A1 1 0 0011 2H9zM7 8a1 1 0 012 0v6a1 1 0 11-2 0V8zm5-1a1 1 0 00-1 1v6a1 1 0 102 0V8a1 1 0 00-1-1z" clip-rule="evenodd"/>
-              </svg>
-              Delete
-            </button>
-            <button 
-              class="px-4 py-2 bg-gray-600 text-white rounded-md hover:bg-gray-700 transition-colors flex items-center gap-2 text-sm"
-              [disabled]="!hasSelectedItems()"
-              (click)="rejectSelected()"
-            >
-              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
-                <path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd"/>
-              </svg>
-              Reject
-            </button>
-          </div>
-          
-          <div class="text-sm text-gray-600">
-            @if (hasSelectedItems()) {
-              <span class="bg-blue-100 text-blue-800 px-2 py-1 rounded text-xs font-medium">
-                {{ selectedItems().length }} รายการที่เลือก
-              </span>
-            }
-            <span class="ml-2">แกล้ยข้อมูล / ย้อนค้าเกาี</span>
-          </div>
+        <div class="flex gap-3 mb-6">
+          <button 
+            type="button" 
+            class="px-4 py-2 bg-[#28A745] text-white rounded-md hover:bg-green-600 focus:ring-2 focus:ring-green-500 focus:ring-offset-2 flex items-center gap-2"
+            (click)="createUser()">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
+            </svg>
+            สร้างผู้ใช้
+          </button>
+          <button 
+            type="button" 
+            class="px-4 py-2 bg-[#DC3545] text-white rounded-md hover:bg-red-600 focus:ring-2 focus:ring-red-500 focus:ring-offset-2 flex items-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
+            [disabled]="selectedUsers().length === 0"
+            (click)="deleteUsers()">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
+            </svg>
+            ลบ
+          </button>
         </div>
-        
+
         <!-- Data Table -->
-        <div class="overflow-x-auto border border-gray-200 rounded-lg">
-          <table class="min-w-full bg-white">
-            <thead class="bg-cyan-500 text-white">
+        <div class="bg-white rounded-lg shadow-sm overflow-hidden">
+          <table class="w-full">
+            <thead class="bg-[#009CDE] text-white">
               <tr>
                 <th class="w-12 px-4 py-3 text-center">
                   <input 
                     type="checkbox" 
-                    class="w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 rounded focus:ring-blue-500"
-                    [checked]="allItemsSelected()"
-                    (change)="toggleAllSelection()"
-                  >
+                    [checked]="allSelected()"
+                    [indeterminate]="someSelected()"
+                    (change)="toggleAllSelection($any($event.target).checked)"
+                    class="w-4 h-4 text-blue-600 border-gray-300 rounded focus:ring-blue-500">
                 </th>
-                <th class="px-4 py-3 text-center text-sm font-medium">จัดการ/ปน</th>
-                <th class="px-4 py-3 text-center text-sm font-medium">ชื่อ Group mail</th>
-                <th class="px-4 py-3 text-center text-sm font-medium">สถานะ</th>
-                <th class="px-4 py-3 text-center text-sm font-medium">จำนวนเป็น</th>
-                <th class="px-4 py-3 text-center text-sm font-medium">รายละเอียด</th>
-                <th class="px-4 py-3 text-center text-sm font-medium">สถานะส่งเมล</th>
-                <th class="px-4 py-3 text-center text-sm font-medium">แตจักให้ข้อมูล</th>
-                <th class="px-4 py-3 text-center text-sm font-medium">วันที่นำเก็บ</th>
-                <th class="px-4 py-3 text-center text-sm font-medium">วันทำงานเขตบวกผล</th>
-                <th class="px-4 py-3 text-center text-sm font-medium">หมายเหตุ Batch</th>
+                <th class="px-4 py-3 text-left font-medium">รหัสผู้ใช้งาน</th>
+                <th class="px-4 py-3 text-left font-medium">ชื่อผู้ใช้งาน</th>
+                <th class="px-4 py-3 text-left font-medium">รหัสหน่วยงาน</th>
+                <th class="px-4 py-3 text-left font-medium">ระดับการใช้งาน</th>
+                <th class="px-4 py-3 text-left font-medium">ใช้งาน LDAP</th>
+                <th class="px-4 py-3 text-left font-medium">สถานะ</th>
+                <th class="px-4 py-3 text-center font-medium w-20">แก้ไข</th>
               </tr>
             </thead>
             <tbody class="divide-y divide-gray-200">
-              @if (groupMailData().length === 0) {
+              @if (users().length === 0) {
                 <tr>
-                  <td colspan="11" class="px-6 py-12 text-center">
-                    <div class="flex flex-col items-center gap-3">
-                      <svg class="w-16 h-16 text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                  <td colspan="8" class="px-4 py-16 text-center">
+                    <div class="flex flex-col items-center justify-center text-gray-500">
+                      <svg class="w-12 h-12 mb-4 text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
                       </svg>
-                      <span class="text-gray-500 text-lg">ไม่มีข้อมูลตามเงื่อนไข</span>
+                      <p class="text-lg">ยังไม่มีรายการค้นหา</p>
                     </div>
                   </td>
                 </tr>
               } @else {
-                @for (item of groupMailData(); track item.id) {
-                  <tr [class]="item.selected ? 'bg-blue-50' : 'hover:bg-gray-50'" class="transition-colors">
+                @for (user of users(); track user.id) {
+                  <tr class="hover:bg-gray-50">
                     <td class="px-4 py-3 text-center">
                       <input 
                         type="checkbox" 
-                        class="w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 rounded focus:ring-blue-500"
-                        [checked]="item.selected"
-                        (change)="toggleItemSelection(item.id)"
-                      >
+                        [checked]="isSelected(user.id)"
+                        (change)="toggleSelection(user.id, $any($event.target).checked)"
+                        class="w-4 h-4 text-blue-600 border-gray-300 rounded focus:ring-blue-500">
                     </td>
-                    <td class="px-4 py-3 text-center">
-                      <div class="relative">
-                        <button class="p-1 hover:bg-gray-100 rounded-full transition-colors" onclick="this.nextElementSibling.classList.toggle('hidden')">
-                          <svg class="w-4 h-4 text-gray-600" fill="currentColor" viewBox="0 0 20 20">
-                            <path d="M10 6a2 2 0 110-4 2 2 0 010 4zM10 12a2 2 0 110-4 2 2 0 010 4zM10 18a2 2 0 110-4 2 2 0 010 4z"/>
-                          </svg>
-                        </button>
-                        <div class="absolute right-0 mt-2 w-32 bg-white border border-gray-200 rounded-md shadow-lg z-10 hidden">
-                          <a href="#" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">แก้ไข</a>
-                          <a href="#" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">ดู</a>
-                          <a href="#" class="block px-4 py-2 text-sm text-red-600 hover:bg-gray-100">ลบ</a>
-                        </div>
-                      </div>
-                    </td>
-                    <td class="px-4 py-3 text-center text-sm">{{ item.name }}</td>
-                    <td class="px-4 py-3 text-center">
-                      <span class="inline-flex px-2 py-1 text-xs font-semibold rounded-full" 
-                            [class]="item.status === 'active' ? 'bg-green-100 text-green-800' : 'bg-yellow-100 text-yellow-800'">
-                        {{ item.status }}
+                    <td class="px-4 py-3 text-sm text-gray-900">{{ user.username }}</td>
+                    <td class="px-4 py-3 text-sm text-gray-900">{{ user.fullName }}</td>
+                    <td class="px-4 py-3 text-sm text-gray-900">{{ user.departmentCode }}</td>
+                    <td class="px-4 py-3 text-sm text-gray-900">{{ user.accessLevel }}</td>
+                    <td class="px-4 py-3 text-sm">
+                      <span [ngClass]="user.ldapEnabled ? 'text-green-600 font-medium' : 'text-red-600 font-medium'">
+                        {{ user.ldapEnabled ? 'เปิด' : 'ปิด' }}
                       </span>
                     </td>
-                    <td class="px-4 py-3 text-center text-sm">{{ item.count }}</td>
-                    <td class="px-4 py-3 text-center text-sm">{{ item.details }}</td>
-                    <td class="px-4 py-3 text-center">
-                      <span class="inline-flex px-2 py-1 text-xs font-semibold rounded-full bg-blue-100 text-blue-800">
-                        {{ item.emailStatus }}
+                    <td class="px-4 py-3 text-sm">
+                      <span [ngClass]="user.status === 'active' ? 'text-green-600 font-medium' : 'text-gray-500 font-medium'">
+                        {{ user.status === 'active' ? 'ใช้งาน' : 'ไม่ใช้งาน' }}
                       </span>
                     </td>
-                    <td class="px-4 py-3 text-center text-sm">{{ item.dataUpdate }}</td>
-                    <td class="px-4 py-3 text-center text-sm">{{ item.collectDate }}</td>
-                    <td class="px-4 py-3 text-center text-sm">{{ item.workDate }}</td>
-                    <td class="px-4 py-3 text-center text-sm">{{ item.batchNote }}</td>
+                    <td class="px-4 py-3 text-center">
+                      <button 
+                        type="button" 
+                        class="text-blue-600 hover:text-blue-800 font-medium text-sm flex items-center gap-1 mx-auto"
+                        (click)="editUser(user)">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path>
+                        </svg>
+                        แก้ไข
+                      </button>
+                    </td>
                   </tr>
                 }
               }
@@ -394,6 +304,6 @@
           </table>
         </div>
       </div>
-    </div>
+    </main>
   </div>
 </div>
